@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nap-estudo-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE_NAME = 'nap-estudo-v2';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
@@ -13,7 +13,6 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Os vídeos são servidos diretamente pelo GitHub Pages, sem armazenar vários MB no cache do celular.
   if (/\.mp4$/i.test(url.pathname)) return;
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
     if (response && response.ok && (request.mode === 'navigate' || /\.(html|webmanifest|png)$/i.test(url.pathname))) {
